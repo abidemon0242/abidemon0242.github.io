@@ -572,16 +572,18 @@
 
   function getLocalReply(message) {
     const msg = message.toLowerCase();
+
+    // Safe fallback: never invent or publish fixed prices when the AI API is unavailable.
     if (msg.includes('price') || msg.includes('cost') || msg.includes('how much')) {
-      return 'Basic 1-page websites start around 2,500 BDT. Standard sites with chatbot are 5,000–7,000 BDT. Advanced custom sites are 7,000–9,500 BDT. Final price depends on your requirements.';
+      return 'Introductory pricing is available. The final quote depends on the pages, features, design and functionality you need. Please share a short description of your project so Abid can review it and confirm a quote.';
     }
     if (msg.includes('package') || msg.includes('service')) {
-      return 'We offer business websites, portfolios, landing pages, e-commerce, restaurant sites, and fully custom projects. Which type are you looking for?';
+      return 'Abid’s Web Studio can help with business websites, portfolios, landing pages, e-commerce, restaurant websites and custom website projects. Tell me what you want your website to do, and I can guide you to the next step.';
     }
     if (msg.includes('order') || msg.includes('buy') || msg.includes('start')) {
-      return 'You can fill the order form on this page or contact me on WhatsApp/email. I’ll review your idea and confirm the price.';
+      return 'To get started, use the website order form or contact Abid directly through the contact options on this page. Share your website idea, required features and any example sites you like. Abid will review the requirements and confirm the next steps.';
     }
-    return 'I can help with website packages, pricing, timelines, and ordering. What would you like to know?';
+    return 'I can help explain the website services, project requirements, introductory pricing process and how to place an order. If you have a specific project in mind, describe it and I’ll guide you.';
   }
 
   function toggleChat(forceOpen) {
