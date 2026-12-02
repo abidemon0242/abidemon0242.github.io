@@ -109,7 +109,7 @@ function updateLoginUI(user) {
       avatar.src = user.photoURL || defaultAvatarDataUri();
       avatar.onerror = () => { avatar.src = defaultAvatarDataUri(); };
       const label = document.createElement("span");
-      label.textContent = user.displayName ? user.displayName.split(/\s+/)[0] : "Account";
+      label.textContent = user.displayName || "Account";
       loginButton.append(avatar, label);
     } else {
       loginButton.textContent = "Login";
