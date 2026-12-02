@@ -343,8 +343,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (event.target?.dataset?.close === "true") closeLoginModal();
   });
 
-  // Register the auth-state listener before processing redirect results so the
-  // navigation button always reflects Firebase's persisted signed-in state.
+  // Explicitly select durable browser storage before observing or starting
+  // any sign-in flow. This applies to Google popup and email-link sign-in.
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+  } catch (error) {
+    console.error("Firebase persistence setup error:", error);
+    showMessage("Could not enable persistent sign-in in this browser. Check browser storage settings and try again.", true);
+  }
+
+  // Restore the account from Firebase's persisted session on every page load.
   onAuthStateChanged(auth, (user) => {
     updateLoginUI(user);
     if (user) closeLoginModal();
