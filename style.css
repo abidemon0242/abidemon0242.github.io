@@ -213,3 +213,58 @@ footer{padding:48px 0 24px;background:#03060d;border-top:1px solid var(--line);c
 .profile-secondary-btn:hover{border-color:rgba(124,183,255,.55)}
 .profile-secondary-btn:disabled,.profile-actions button:disabled{opacity:.6;cursor:wait}
 .profile-hint{margin-top:10px;color:#9aa9c8;font-size:.78rem;text-align:center}
+
+
+/* Mobile navigation refinement: a compact, independent side drawer */
+@media(max-width:860px){
+  body.menu-open{overflow:hidden}
+  body.menu-open::before{
+    content:"";position:fixed;inset:68px 0 0;
+    background:rgba(2,6,15,.68);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    z-index:49;
+  }
+  #nav{
+    position:fixed;top:68px;bottom:0;left:0;right:auto;
+    width:min(320px,86vw);height:calc(100dvh - 68px);
+    max-height:none;overflow-y:auto;
+    padding:24px 18px 30px;
+    align-items:stretch;gap:8px;
+    background:linear-gradient(180deg,#101b31 0%,#080e1c 100%);
+    border:0;border-right:1px solid rgba(124,183,255,.25);
+    box-shadow:24px 0 60px rgba(0,0,0,.42);
+    opacity:1;visibility:hidden;transform:translateX(-105%);
+    transition:transform .28s ease,visibility .28s ease;
+  }
+  #nav.open{visibility:visible;transform:translateX(0)}
+  #nav a:not(.btn){
+    display:flex;align-items:center;min-height:48px;
+    padding:12px 14px;border:0;border-bottom:1px solid var(--line);
+    border-radius:8px;color:#cbd7ee;
+  }
+  #nav a:not(.btn):hover{background:rgba(124,183,255,.09);color:#fff}
+  #nav #lang{width:100%;margin:10px 0}
+  #nav .btn{width:100%;margin:8px 0 0}
+  #nav .login-btn{width:100%;margin:8px 0 0;justify-content:center}
+}
+/* Account controls and all profile photos must remain truly circular */
+#loginBtn.logged-in{
+  width:46px;height:46px;min-height:46px;min-width:46px;
+  padding:5px;border-radius:50%;gap:0;overflow:hidden;
+  border:1px solid rgba(124,183,255,.62);
+  background:rgba(124,183,255,.12);
+}
+#loginBtn.logged-in .nav-profile-avatar{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:0;flex:1 1 100%;aspect-ratio:1;
+  border-radius:50%!important;object-fit:cover;object-position:center;
+  border:0;
+}
+#loginBtn.logged-in span{display:none}
+#profileAvatar{
+  display:block;width:112px;height:112px;min-width:112px;
+  aspect-ratio:1;border-radius:50%!important;
+  object-fit:cover;object-position:center;
+  overflow:hidden;border:3px solid rgba(124,183,255,.72);
+}
+.profile-avatar-wrap{width:100%;align-items:center}
