@@ -1,6 +1,6 @@
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult,
+  getAuth, GoogleAuthProvider, signInWithPopup,
   browserLocalPersistence, setPersistence,
   sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink,
   onAuthStateChanged, signOut, updateProfile
@@ -263,11 +263,24 @@ async function removeProfilePhoto() {
 
 async function handleGoogleSignIn() {
   hideMessage();
+  const button = $("googleAuthButton");
+  if (button) button.disabled = true;
   try {
-    await setPersistence(auth, browserLocalPersistence);
-    await signInWithRedirect(auth, googleProvider);
+    // Popup avoids the cross-site redirect storage dependency on GitHub Pages.
+    const credential = await signInWithPopup(auth, googleProvider);
+    updateLoginUI(credential.user);
+    closeLoginModal();
+  } catch (error) {
+    console.error("Google sign-in error:", error);
+    const message = error.code === "auth/popup-blocked"
+      ? "Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again."
+      : error.code === "auth/popup-closed-by-user"
+        ? "Google sign-in was closed before it finished."
+        : error.message || "Google sign-in failed. Please try again.";
+    showMessage(message, true);
+  } finally {
+    if (button) button.disabled = false;
   }
-  catch (error) { console.error(error); showMessage(error.message || "Google sign-in failed.", true); }
 }
 
 async function handleEmailSignIn() {
@@ -339,9 +352,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Firebase auth-state error:", error);
     showMessage("Could not verify your sign-in state. Refresh and try again.", true);
   });
-
-  try { await getRedirectResult(auth); }
-  catch (error) { console.error(error); showMessage("Google sign-in did not complete. Please try again.", true); }
 
   try { await completeEmailLinkSignIn(); }
   catch (error) { console.error(error); }
