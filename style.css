@@ -85,6 +85,11 @@ header.sc{background:rgba(6,11,22,.82);backdrop-filter:blur(14px);-webkit-backdr
 .js .rv.in{opacity:1;transform:none}
 .js .d1{transition-delay:.1s}.js .d2{transition-delay:.2s}.js .d3{transition-delay:.3s}
 
+/* Real website previews inside project cards */
+.live-preview{background:#fff;isolation:isolate}
+.live-preview iframe{position:absolute;inset:0;width:400%;height:400%;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none;background:#fff}
+.live-preview::before{z-index:3}.live-preview::after{z-index:4}.live-preview .tag{z-index:5}
+
 /* Demo mockups: each one has its own colours, type and layout */
 .mock{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .mock::before{content:"";position:absolute;inset:0 0 auto;height:15px;background:rgba(0,0,0,.4);z-index:2}
