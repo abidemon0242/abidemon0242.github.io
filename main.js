@@ -11,15 +11,15 @@ const SITE = {
 /* ===== DEMO WEBSITES: m = mockup style (.m1 to .m5 in css/style.css), c = category key,
    pre = order-form type it preselects, f = feature keys, h = mockup markup ===== */
 const PROJECTS = [
-  { n:"Ember &amp; Oak", m:"m1", c:"restaurant", pre:"restaurant", f:["booking","gallery","anim"],
+  { n:"Ember &amp; Oak", m:"m1", c:"restaurant", pre:"restaurant", url:"./demos/ember-oak.html", f:["booking","gallery","anim"],
     h:'<h6>Ember &amp; Oak</h6><i class="ln"></i><i class="ln"></i><i class="bt"></i><i class="pl"></i>' },
-  { n:"Kartly", m:"m2", c:"ecommerce", pre:"ecommerce", f:["product","resp","theme"],
+  { n:"Kartly", m:"m2", c:"ecommerce", pre:"ecommerce", url:"./demos/kartly.html", f:["product","resp","theme"],
     h:'<i class="bar"></i>' + '<i class="t"></i>'.repeat(8) },
-  { n:"Nimbus", m:"m3", c:"tech", pre:"landing", f:["anim","form","theme"],
+  { n:"Nimbus", m:"m3", c:"tech", pre:"landing", url:"./demos/nimbus.html", f:["anim","form","theme"],
     h:'<h6>Ship faster.</h6><i class="ln"></i><i class="ln"></i><i class="bt"></i><i class="cd"></i>' },
-  { n:"Azure Bay", m:"m4", c:"hotel", pre:"hotel", f:["booking","gallery","resp"],
+  { n:"Azure Bay", m:"m4", c:"hotel", pre:"hotel", url:"./demos/azure-bay.html", f:["booking","gallery","resp"],
     h:'<h6>Azure Bay</h6><i class="sun"></i><i class="bk"></i>' },
-  { n:"Maya Rowan", m:"m5", c:"portfolio", pre:"portfolio", f:["gallery","custom","form"],
+  { n:"Maya Rowan", m:"m5", c:"portfolio", pre:"portfolio", url:"./demos/maya-rowan.html", f:["gallery","custom","form"],
     h:'<h6>Maya<br>Rowan</h6><i class="ln"></i><i class="th"></i><i class="th"></i><i class="th"></i>' }
 ];
 
@@ -33,7 +33,7 @@ const SERVICES = [
 /* ===== Card builders (text is filled in later by applyLang via data-i18n) ===== */
 const chips = a => '<ul class="chips">' + a.map(k => `<li data-i18n="f_${k}"></li>`).join("") + "</ul>";
 const mock = (p, attrs = "") => `<div class="mock ${p.m}"${attrs}><div class="scr" aria-hidden="true">${p.h}</div><span class="tag" data-i18n="demo"></span></div>`;
-const pCard = p => `<article class="card rv">${mock(p, ` role="img" aria-label="${p.n}"`)}<h3>${p.n}</h3><p class="cat" data-i18n="t_${p.c}"></p><p data-i18n="d_${p.m}"></p>${chips(p.f)}<a class="btn ghost" href="#order" data-pre="${p.pre}" data-i18n="similar"></a></article>`;
+const pCard = p => `<article class="card rv">${mock(p, ` role="img" aria-label="${p.n}"`)}<h3>${p.n}</h3><p class="cat" data-i18n="t_${p.c}"></p><p data-i18n="d_${p.m}"></p>${chips(p.f)}<a class="btn" href="${p.url}" target="_blank" rel="noopener" data-i18n="viewDemo">View live demo</a><a class="btn ghost" href="#order" data-pre="${p.pre}" data-i18n="similar"></a></article>`;
 const sCard = ([k, f]) => `<article class="card rv"><h3 data-i18n="${k === "custom" ? "f_custom" : "t_" + k}"></h3><p data-i18n="sd_${k}"></p><p class="for" data-i18n="sf_${k}"></p>${chips(f)}<a class="btn ghost" href="#order" data-pre="${k === "custom" ? "other" : k}" data-i18n="sv_cta"></a></article>`;
 
 /* Call / WhatsApp / Email links come from SITE, so you only edit them in one place */
