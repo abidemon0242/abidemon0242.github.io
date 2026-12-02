@@ -33,7 +33,8 @@ const SERVICES = [
 /* ===== Card builders (text is filled in later by applyLang via data-i18n) ===== */
 const chips = a => '<ul class="chips">' + a.map(k => `<li data-i18n="f_${k}"></li>`).join("") + "</ul>";
 const mock = (p, attrs = "") => `<div class="mock ${p.m}"${attrs}><div class="scr" aria-hidden="true">${p.h}</div><span class="tag" data-i18n="demo"></span></div>`;
-const pCard = p => `<article class="card rv">${mock(p, ` role="img" aria-label="${p.n}"`)}<h3>${p.n}</h3><p class="cat" data-i18n="t_${p.c}"></p><p data-i18n="d_${p.m}"></p>${chips(p.f)}<a class="btn" href="${p.url}" target="_blank" rel="noopener" data-i18n="viewDemo">View live demo</a><a class="btn ghost" href="#order" data-pre="${p.pre}" data-i18n="similar"></a></article>`;
+const livePreview = p => `<div class="mock live-preview" aria-label="${p.n} live website preview"><iframe src="${p.url}" title="${p.n} website preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span class="tag" data-i18n="demo"></span></div>`;
+const pCard = p => `<article class="card rv">${livePreview(p)}<h3>${p.n}</h3><p class="cat" data-i18n="t_${p.c}"></p><p data-i18n="d_${p.m}"></p>${chips(p.f)}<a class="btn" href="${p.url}" target="_blank" rel="noopener" data-i18n="viewDemo">View live demo</a><a class="btn ghost" href="#order" data-pre="${p.pre}" data-i18n="similar"></a></article>`;
 const sCard = ([k, f]) => `<article class="card rv"><h3 data-i18n="${k === "custom" ? "f_custom" : "t_" + k}"></h3><p data-i18n="sd_${k}"></p><p class="for" data-i18n="sf_${k}"></p>${chips(f)}<a class="btn ghost" href="#order" data-pre="${k === "custom" ? "other" : k}" data-i18n="sv_cta"></a></article>`;
 
 /* Call / WhatsApp / Email links come from SITE, so you only edit them in one place */
