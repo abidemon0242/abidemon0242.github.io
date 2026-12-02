@@ -98,12 +98,23 @@ function updateLoginUI(user) {
   currentUser = user || null;
   const loginButton = $("loginBtn");
   if (loginButton) {
-    loginButton.textContent = user ? "My Account" : "Login";
+    loginButton.replaceChildren();
     loginButton.classList.toggle("logged-in", Boolean(user));
-    loginButton.onclick = () => {
-      if (user) openLoginModal();
-      else openLoginModal();
-    };
+    loginButton.setAttribute("aria-label", user ? "Open your account" : "Sign in");
+    loginButton.title = user ? (user.displayName || user.email || "Your account") : "Sign in";
+    if (user) {
+      const avatar = document.createElement("img");
+      avatar.className = "nav-profile-avatar";
+      avatar.alt = "";
+      avatar.src = user.photoURL || defaultAvatarDataUri();
+      avatar.onerror = () => { avatar.src = defaultAvatarDataUri(); };
+      const label = document.createElement("span");
+      label.textContent = user.displayName ? user.displayName.split(/\\s+/)[0] : "Account";
+      loginButton.append(avatar, label);
+    } else {
+      loginButton.textContent = "Login";
+    }
+    loginButton.onclick = openLoginModal;
   }
   const loginControls = [
     $("userEmail"), $("emailContinueBtn"), $("googleSignInBtn"),
@@ -150,6 +161,8 @@ async function loadProfileRecord(user) {
   if (data.photoURL) {
     $("profileAvatar").src = data.photoURL;
     $("removeProfilePhotoBtn").hidden = false;
+    const navAvatar = document.querySelector("#loginBtn .nav-profile-avatar");
+    if (navAvatar) navAvatar.src = data.photoURL;
   }
 }
 
@@ -206,6 +219,8 @@ async function handlePhotoUpload(event) {
       updatedAt: serverTimestamp()
     }, { merge: true });
     $("profileAvatar").src = photoURL;
+    const navAvatar = document.querySelector("#loginBtn .nav-profile-avatar");
+    if (navAvatar) navAvatar.src = photoURL;
     $("removeProfilePhotoBtn").hidden = false;
     showMessage("Profile picture updated.");
   } catch (error) {
@@ -234,6 +249,8 @@ async function removeProfilePhoto() {
       updatedAt: serverTimestamp()
     }, { merge: true });
     $("profileAvatar").src = providerPhoto || defaultAvatarDataUri();
+    const navAvatar = document.querySelector("#loginBtn .nav-profile-avatar");
+    if (navAvatar) navAvatar.src = providerPhoto || defaultAvatarDataUri();
     button.hidden = true;
     showMessage("Profile picture removed.");
   } catch (error) {
