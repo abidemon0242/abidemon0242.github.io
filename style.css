@@ -268,3 +268,27 @@ footer{padding:48px 0 24px;background:#03060d;border-top:1px solid var(--line);c
   overflow:hidden;border:3px solid rgba(124,183,255,.72);
 }
 .profile-avatar-wrap{width:100%;align-items:center}
+
+
+/* Put the signed-in profile at the top of the mobile drawer and show its full name */
+@media(max-width:860px){
+  #nav .login-btn{order:-1!important}
+  #nav .login-btn.logged-in{
+    width:100%;height:auto;min-height:62px;min-width:0;
+    padding:10px 12px;justify-content:flex-start;gap:12px;
+    border-radius:14px;overflow:visible;
+    background:rgba(124,183,255,.09);
+    border:1px solid rgba(124,183,255,.25);
+  }
+  #nav .login-btn.logged-in .nav-profile-avatar{
+    width:42px!important;height:42px!important;min-width:42px;
+    flex:0 0 42px;aspect-ratio:1;border-radius:50%!important;
+    object-fit:cover;
+  }
+  #nav .login-btn.logged-in span{
+    display:block!important;max-width:none;width:auto;
+    overflow:visible;text-overflow:clip;white-space:normal;
+    text-align:left;font-size:.96rem;font-weight:700;
+    color:#eaf0ff;overflow-wrap:anywhere;
+  }
+}
