@@ -92,7 +92,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Mobile menu
   const nav = $("#nav"), burger = $("#burger"), hd = $("header");
-  const menu = open => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+  const menu = open => {
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
   burger.onclick = () => menu(!nav.classList.contains("open"));
   nav.addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
