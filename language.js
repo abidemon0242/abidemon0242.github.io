@@ -12,7 +12,7 @@ en: {
   cta_work:"View My Work", or:"Or reach me directly:", call:"Call", wa:"WhatsApp", mail:"Email",
   /* Projects */
   pj_t:"Design Demonstrations", pj_s:"Concept designs that show the range of websites I can build. They are demonstrations, not client work.",
-  demo:"Demo Concept", similar:"Discuss a Similar Website",
+  demo:"Demo Concept", viewDemo:"View Live Demo", similar:"Discuss a Similar Website",
   t_business:"Business Website", t_portfolio:"Portfolio Website", t_restaurant:"Restaurant Website", t_ecommerce:"E-commerce Website", t_education:"Education Website",
   t_hotel:"Hotel / Travel Website", t_realestate:"Real Estate Website", t_landing:"Landing Page", t_tech:"Technology / Startup", other:"Other",
   d_m1:"Warm, elegant, menu-first design with a table request.",
@@ -60,7 +60,7 @@ bn: {
   lead:"ব্যক্তি, ব্যবসা, ক্রিয়েটর ও নতুন প্রজেক্টের জন্য আমি আধুনিক ও রেসপনসিভ ওয়েবসাইট ডিজাইন ও ডেভেলপ করি।",
   cta_work:"আমার কাজ দেখুন", or:"অথবা সরাসরি যোগাযোগ করুন:", call:"কল", wa:"হোয়াটসঅ্যাপ", mail:"ইমেইল",
   pj_t:"ডিজাইন ডেমো", pj_s:"আমি কী ধরনের ওয়েবসাইট বানাতে পারি তা দেখানোর কনসেপ্ট ডিজাইন। এগুলো ক্লায়েন্টের কাজ নয়, শুধু ডেমো।",
-  demo:"ডেমো কনসেপ্ট", similar:"অনুরূপ ওয়েবসাইট নিয়ে কথা বলুন",
+  demo:"ডেমো কনসেপ্ট", viewDemo:"লাইভ ডেমো দেখুন", similar:"অনুরূপ ওয়েবসাইট নিয়ে কথা বলুন",
   t_business:"ব্যবসায়িক ওয়েবসাইট", t_portfolio:"পোর্টফোলিও ওয়েবসাইট", t_restaurant:"রেস্টুরেন্ট ওয়েবসাইট", t_ecommerce:"ই-কমার্স ওয়েবসাইট", t_education:"শিক্ষামূলক ওয়েবসাইট",
   t_hotel:"হোটেল / ট্রাভেল ওয়েবসাইট", t_realestate:"রিয়েল এস্টেট ওয়েবসাইট", t_landing:"ল্যান্ডিং পেজ", t_tech:"টেকনোলজি / স্টার্টআপ", other:"অন্যান্য",
   d_m1:"উষ্ণ ও মার্জিত, মেনু-কেন্দ্রিক ডিজাইন; টেবিল রিকোয়েস্টসহ।",
