@@ -1,6 +1,6 @@
-# abid.portfolio
+# Abid's Web Studio
 
-A personal portfolio for an independent digital creator. Built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
+A static single-page website (HTML + CSS + vanilla JS) for GitHub Pages. No build step, no backend.
 
 ## Files
 - `index.html`: all sections (Home, Projects, Services, About, Order, Contact)
@@ -11,7 +11,7 @@ A personal portfolio for an independent digital creator. Built with HTML, CSS, a
 - `assets/logo/favicon.svg`: logo mark for the browser tab
 
 ## Deploy on GitHub Pages
-1. GitHub: **New repository** (public), e.g. `abid-portfolio`.
+1. GitHub: **New repository** (public), e.g. `abids-web-studio`.
 2. **Add file > Upload files**, drag in the *contents* of this folder (`index.html`, `css`, `js`, `assets`, `README.md`), then **Commit changes**.
 3. **Settings > Pages > Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, folder = `/ (root)`, then **Save**.
 4. After about a minute the site is live at `https://YOUR-USERNAME.github.io/REPO-NAME/`. All paths are relative, so this sub-path works.
