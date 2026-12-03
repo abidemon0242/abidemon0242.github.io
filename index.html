@@ -262,6 +262,16 @@
     cursor: pointer;
   }
 
+  .chat-privacy-note {
+    margin: 0;
+    padding: 7px 12px;
+    color: rgba(203, 213, 225, 0.78);
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
   #messages {
     flex: 1;
     padding: 12px 12px 8px;
@@ -554,6 +564,13 @@
 
 <script>
   const BACKEND_URL = 'https://test0001-api.vercel.app/api/chat';
+  // Kept only in this page's memory; it resets when the page is reloaded.
+  const chatHistory = [];
+
+  function addToChatHistory(role, content) {
+    chatHistory.push({ role, content });
+    if (chatHistory.length > 12) chatHistory.splice(0, chatHistory.length - 12);
+  }
 
   function appendMessage(text, sender) {
     const messages = document.getElementById('messages');
@@ -605,6 +622,7 @@
     if (!text) return;
 
     appendMessage(text, 'user');
+    addToChatHistory('user', text);
     input.value = '';
 
     const loading = document.createElement('div');
@@ -618,7 +636,7 @@
       const res = await fetch(BACKEND_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({ messages: chatHistory.slice(-12) })
       });
 
       if (!res.ok) {
@@ -632,12 +650,14 @@
         loading.parentNode.removeChild(loading);
       }
 
+      addToChatHistory('assistant', reply);
       appendMessage(reply, 'bot');
     } catch (error) {
       if (loading && loading.parentNode) {
         loading.parentNode.removeChild(loading);
       }
       const localReply = getLocalReply(text);
+      addToChatHistory('assistant', localReply);
       appendMessage(localReply, 'bot');
     }
   }
@@ -694,6 +714,7 @@
       <div class="chat-brand"><span class="chat-brand-mark"></span> Sales Assistant</div>
       <button id="chat-close" type="button" class="chat-close" aria-label="Close chat">×</button>
     </div>
+    <p class="chat-privacy-note">Conversation context is used only during this visit and is not saved by this site.</p>
     <div id="messages"></div>
     <div class="chat-input-row">
       <input id="user-input" type="text" placeholder="Ask a question..." aria-label="Type your message" />
