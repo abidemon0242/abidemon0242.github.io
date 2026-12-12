@@ -712,7 +712,9 @@
       });
     }
 
-    const welcome = document.documentElement.lang === 'bn'\n      ? 'হ্যালো! ওয়েবসাইট পরিকল্পনা, ফিচার, টেকনিক্যাল বিকল্প এবং অর্ডারের প্রক্রিয়া নিয়ে আমি সাহায্য করতে পারি। কী তৈরি করতে চান?'\n      : 'Hi! I am your AI Web Consultant. I can help plan a website, explain technical options, discuss requirements and guide your enquiry. What are you looking to build?';
+    const welcome = document.documentElement.lang === 'bn'
+      ? 'হ্যালো! ওয়েবসাইট পরিকল্পনা, ফিচার, টেকনিক্যাল বিকল্প এবং অর্ডারের প্রক্রিয়া নিয়ে আমি সাহায্য করতে পারি। কী তৈরি করতে চান?'
+      : 'Hi! I am your AI Web Consultant. I can help plan a website, explain technical options, discuss requirements and guide your enquiry. What are you looking to build?';
     appendMessage(welcome, 'bot');
 
     setTimeout(function () {
