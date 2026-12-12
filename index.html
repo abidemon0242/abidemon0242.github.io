@@ -626,6 +626,18 @@
 
     if (shouldOpen) {
       const input = document.getElementById('user-input');
+
+    let selectedChatLanguage = 'en';
+    try {
+      selectedChatLanguage = localStorage.getItem('lang') || 'en';
+    } catch (error) {}
+    if (selectedChatLanguage === 'bn') {
+      if (input) input.placeholder = 'আপনার প্রশ্ন লিখুন...';
+      const sendButton = document.getElementById('chat-send');
+      if (sendButton) sendButton.textContent = 'পাঠান';
+      const toggleButton = document.getElementById('chat-toggle');
+      if (toggleButton) toggleButton.textContent = '💬 কথা বলুন';
+    }
       setTimeout(() => input && input.focus(), 50);
     }
   }
@@ -712,7 +724,7 @@
       });
     }
 
-    const welcome = document.documentElement.lang === 'bn'
+    const welcome = selectedChatLanguage === 'bn'
       ? 'হ্যালো! ওয়েবসাইট পরিকল্পনা, ফিচার, টেকনিক্যাল বিকল্প এবং অর্ডারের প্রক্রিয়া নিয়ে আমি সাহায্য করতে পারি। কী তৈরি করতে চান?'
       : 'Hi! I am your AI Web Consultant. I can help plan a website, explain technical options, discuss requirements and guide your enquiry. What are you looking to build?';
     appendMessage(welcome, 'bot');
