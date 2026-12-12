@@ -589,7 +589,7 @@
 
   function getLocalReply(message) {
     const msg = message.toLowerCase();
-    const isBangla = /[\\u0980-\\u09FF]/.test(message);
+    const isBangla = /[\u0980-\u09FF]/.test(message);
     const chatbotTerms = ['chatbot', 'chat bot', 'ai bot', 'website bot', 'chat-bot', 'চ্যাটবট', 'চ্যাট বট', 'এআই বট', 'ওয়েবসাইট বট'];
 
     if (chatbotTerms.some(term => msg.includes(term))) {
