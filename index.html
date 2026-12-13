@@ -589,18 +589,33 @@
 
   function getLocalReply(message) {
     const msg = message.toLowerCase();
+    const isBangla = /[\u0980-\u09FF]/.test(message);
+    const chatbotTerms = ['chatbot', 'chat bot', 'ai bot', 'website bot', 'chat-bot', 'চ্যাটবট', 'চ্যাট বট', 'এআই বট', 'ওয়েবসাইট বট'];
 
-    // Safe fallback: never invent or publish fixed prices when the AI API is unavailable.
-    if (msg.includes('price') || msg.includes('cost') || msg.includes('how much')) {
-      return 'Introductory pricing is available. The final quote depends on the pages, features, design and functionality you need. Please share a short description of your project so Abid can review it and confirm a quote.';
+    if (chatbotTerms.some(term => msg.includes(term))) {
+      return isBangla
+        ? 'ওয়েবসাইট চ্যাটবট এখনো আমাদের ছয়টি স্ট্যান্ডার্ড সেবার আলাদা অংশ নয়। তবে আপনি কী ধরনের বট চান—FAQ উত্তর, কাস্টমার প্রশ্ন, নাকি প্রজেক্টের তথ্য সংগ্রহ—তা জানালে এটিকে কাস্টম টেকনিক্যাল অনুসন্ধান হিসেবে পর্যালোচনার জন্য সাজাতে পারি।'
+        : 'Website chatbot integration is not currently listed as one of the six standard services. I can help outline the technical requirements as a custom enquiry, but Abid would need to confirm feasibility, scope and pricing. What should the chatbot do: answer FAQs, handle customer questions, or collect project enquiries?';
     }
-    if (msg.includes('package') || msg.includes('service')) {
-      return 'Abid’s Web Studio can help with business websites, portfolios, landing pages, e-commerce, restaurant websites and custom website projects. Tell me what you want your website to do, and I can guide you to the next step.';
+
+    if (msg.includes('price') || msg.includes('cost') || msg.includes('how much') || msg.includes('দাম') || msg.includes('খরচ') || msg.includes('কত টাকা')) {
+      return isBangla
+        ? 'ইন্ট্রোডাক্টরি প্রাইসিং থাকতে পারে। চূড়ান্ত মূল্য পেজ, ফিচার, ডিজাইন ও কাজের পরিধির ওপর নির্ভর করে এবং আবিদকে নিশ্চিত করতে হবে। আপনি কী ধরনের ওয়েবসাইট চান?'
+        : 'Introductory pricing may be available. The final quote depends on the pages, features, design and functionality you need, and Abid must confirm it. What kind of website are you planning?';
     }
-    if (msg.includes('order') || msg.includes('buy') || msg.includes('start')) {
-      return 'To get started, use the website order form or contact Abid directly through the contact options on this page. Share your website idea, required features and any example sites you like. Abid will review the requirements and confirm the next steps.';
+    if (msg.includes('package') || msg.includes('service') || msg.includes('সেবা') || msg.includes('সার্ভিস')) {
+      return isBangla
+        ? 'Abid’s Web Studio-তে ছয়টি স্ট্যান্ডার্ড সেবা রয়েছে: Business Website, Portfolio Website, Landing Page, E-commerce Website, Restaurant Website এবং Custom Website Project। আপনার প্রজেক্টের লক্ষ্য কী?'
+        : 'Abid’s Web Studio lists six standard services: business websites, portfolios, landing pages, e-commerce websites, restaurant websites and custom website projects. What do you want your website to achieve?';
     }
-    return 'I can help explain the website services, project requirements, introductory pricing process and how to place an order. If you have a specific project in mind, describe it and I’ll guide you.';
+    if (msg.includes('order') || msg.includes('buy') || msg.includes('start') || msg.includes('অর্ডার') || msg.includes('শুরু')) {
+      return isBangla
+        ? 'শুরু করতে ওয়েবসাইটের Order Form ব্যবহার করুন। সেখানে ওয়েবসাইটের ধরন, প্রয়োজনীয় ফিচার এবং আপনার আইডিয়া লিখুন; আবিদ পরে কাজের পরিধি, মূল্য ও পরবর্তী ধাপ নিশ্চিত করবেন।'
+        : 'To get started, use the website order form. Include the website type, required features and a short project description; Abid can then review the scope and confirm pricing and next steps.';
+    }
+    return isBangla
+      ? 'আমি ওয়েবসাইটের ধরন নির্বাচন, ফিচার পরিকল্পনা, টেকনিক্যাল সম্ভাবনা এবং অর্ডারের পরবর্তী ধাপ নিয়ে সাহায্য করতে পারি। আপনি কী তৈরি করতে চান?'
+      : 'I can help plan a website, compare features, explain technical options and guide you through the enquiry process. What are you trying to build?';
   }
 
   function toggleChat(forceOpen) {
@@ -611,6 +626,18 @@
 
     if (shouldOpen) {
       const input = document.getElementById('user-input');
+
+    let selectedChatLanguage = 'en';
+    try {
+      selectedChatLanguage = localStorage.getItem('lang') || 'en';
+    } catch (error) {}
+    if (selectedChatLanguage === 'bn') {
+      if (input) input.placeholder = 'আপনার প্রশ্ন লিখুন...';
+      const sendButton = document.getElementById('chat-send');
+      if (sendButton) sendButton.textContent = 'পাঠান';
+      const toggleButton = document.getElementById('chat-toggle');
+      if (toggleButton) toggleButton.textContent = '💬 কথা বলুন';
+    }
       setTimeout(() => input && input.focus(), 50);
     }
   }
@@ -628,7 +655,7 @@
     const loading = document.createElement('div');
     loading.id = 'loading-msg';
     loading.className = 'msg bot loader';
-    loading.textContent = 'Thinking...';
+    loading.textContent = document.documentElement.lang === 'bn' ? 'ভাবছি...' : 'Thinking...';
     document.getElementById('messages').appendChild(loading);
     document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
 
@@ -697,7 +724,9 @@
       });
     }
 
-    const welcome = 'Hi! I can help with website packages, pricing, timelines, and your project idea. Ask me anything.';
+    const welcome = selectedChatLanguage === 'bn'
+      ? 'হ্যালো! ওয়েবসাইট পরিকল্পনা, ফিচার, টেকনিক্যাল বিকল্প এবং অর্ডারের প্রক্রিয়া নিয়ে আমি সাহায্য করতে পারি। কী তৈরি করতে চান?'
+      : 'Hi! I am your AI Web Consultant. I can help plan a website, explain technical options, discuss requirements and guide your enquiry. What are you looking to build?';
     appendMessage(welcome, 'bot');
 
     setTimeout(function () {
@@ -711,7 +740,7 @@
 <div id="chat-widget" aria-live="polite">
   <div id="chat-box" class="hidden">
     <div class="chat-header">
-      <div class="chat-brand"><span class="chat-brand-mark"></span> Sales Assistant</div>
+      <div class="chat-brand"><span class="chat-brand-mark"></span> AI Web Consultant</div>
       <button id="chat-close" type="button" class="chat-close" aria-label="Close chat">×</button>
     </div>
     <p class="chat-privacy-note">Conversation context is used only during this visit and is not saved by this site.</p>

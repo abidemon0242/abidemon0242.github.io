@@ -35,8 +35,20 @@ GitHub Pages cannot receive form data. **Until you connect a form service, "Send
 
 To connect one (Formspree free tier as an example): create a form at formspree.io, copy its URL (`https://formspree.io/f/xxxx`), paste it into `SITE.formEndpoint` in `js/main.js`, and confirm the notification email. Any service that accepts a JSON POST works.
 
-## Future AI chatbot
-Never put an API key in these files: everything on GitHub Pages is public. Keep the key as a secret in a serverless function (Cloudflare Workers, Netlify Functions or Vercel Functions). The website only calls that function's URL with `fetch()`. Restrict the function to your site's origin, add rate limits, and tell the bot not to invent prices. An empty `<div id="chatbot-root">` in `index.html` is where the chat widget will mount.
+## AI Web Consultant
+The website chat interface is connected to the Vercel serverless endpoint at `/api/chat` through the configured API domain. The endpoint uses OpenAI's `gpt-4o-mini` model and requires `OPENAI_API_KEY` to be configured as a Vercel environment variable. Never put an API key in GitHub Pages files or commit it to this repository.
+
+The consultant is instructed to:
+- Answer in English or Bangla based on the visitor's language.
+- Explain the six services actually listed on the portfolio and distinguish concept demos from client work.
+- Help visitors plan website scope, features and technical requirements.
+- Treat chatbot integration as a custom technical enquiry, not as an already-listed standard service.
+- Avoid inventing prices, delivery dates, qualifications or commitments.
+- Guide interested visitors to the existing order form and contact options.
+
+Conversation history is held in the current page session only. The chat API does not save visitor messages or leads, and it does not notify the owner when someone expresses interest. Visitors must use the website order form or contact links to submit an enquiry.
+
+The API allows browser requests only from `https://abidemon0242.github.io`, validates the conversation payload, limits the amount of supplied history, and avoids logging visitor messages or AI replies. This is not a substitute for provider-level rate limiting or abuse monitoring; add those controls before promoting the chatbot widely.
 
 ## Not included yet
 Separate pages (`projects.html` etc.), a Real Estate demo, an Open Graph preview image.
